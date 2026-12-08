@@ -2,7 +2,7 @@
 
 # Claude Code notes
 
-- Before starting, read the project note in the vault: `~/Documents/Projects/personal-os/projects/Rustle/Rustle.md`. Leave the sections marked `<!-- auto -->` alone; the sync agent rewrites them.
+- The project's notes, roadmap and guides live outside this repo; your global instructions say where to find them. Leave the sections marked `<!-- auto -->` alone; the sync agent rewrites them.
 - New docs (plans, specs, guides) go in the vault, next to the note, not into this repo. The repo keeps only `README.md`, `CLAUDE.md`, `AGENTS.md` and `.claude/skills/`.
 
 ## Git
