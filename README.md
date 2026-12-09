@@ -35,7 +35,7 @@ A small native menu-bar app (Swift, AppKit, SpriteKit). No permissions needed.
 
 ## Website
 
-`site/` is the Rustle website: the app's real leaves running live in the browser, with a working copy of the menu. It deploys to GitHub Pages from `main` through `.github/workflows/pages.yml`.
+The Rustle website is at [dariangermann.com/rustle](https://dariangermann.com/rustle/): the app's real leaves running live in the browser, with a working copy of the menu, the rake and the leaf blower.
 
 ## Build
 
@@ -48,7 +48,7 @@ Requires macOS 14 or later and Xcode 15 or later (or the Swift toolchain).
 ./build.sh --install  # copy it to /Applications and open it
 ```
 
-After `--install`, Rustle is in Applications, so you can start it with Spotlight (⌘Space, "Rustle"). Otherwise open `build/Rustle.app`, or drag it to Applications yourself. The app is ad-hoc signed, so the first time you open a copy downloaded from elsewhere, right-click it and choose **Open**.
+After `--install`, Rustle is in Applications, so you can start it with Spotlight (⌘Space, "Rustle"). Otherwise open `build/Rustle.app`, or drag it to Applications yourself. The app is ad-hoc signed, so the first time you open a copy downloaded from elsewhere, macOS stops it once. On macOS 15 or later, open System Settings, then **Privacy & Security**, and click **Open Anyway**. On macOS 14, right-click it and choose **Open**.
 
 `swift scripts/make-icon.swift` regenerates `Resources/AppIcon.icns`.
 
