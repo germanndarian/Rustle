@@ -80,3 +80,5 @@ Settings can also be passed as arguments, e.g. `-leafFall heavy -breeze gusty`.
 ## Credits
 
 Inspired by [Snowhush](https://github.com/mbezruchko/Snowhush), which does the same for snow.
+
+License: MIT
