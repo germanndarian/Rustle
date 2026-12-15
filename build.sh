@@ -32,13 +32,57 @@ codesign --force --sign - "$APP"
 echo "Built $APP"
 
 if [[ $DMG == 1 ]]; then
-    STAGE="$(mktemp -d)"
-    cp -R "$APP" "$STAGE/"
-    ln -s /Applications "$STAGE/Applications"
-    rm -f build/Rustle.dmg
-    hdiutil create -quiet -volname Rustle -srcfolder "$STAGE" -ov -format UDZO build/Rustle.dmg
-    rm -rf "$STAGE"
-    echo "Built build/Rustle.dmg"
+    # Install window: Resources/DMGBackground.tiff (redraw with scripts/make-dmg-background.sh) is 660x420 pt.
+    # Rustle sits at (170,170), Applications at (490,170); both match the art.
+    VOL=Rustle
+    RW="$(mktemp -d)/rw.dmg"
+    OUT=build/Rustle.dmg
+    # Detach stale mounts of an earlier run first (only volumes named exactly Rustle that came from a dmg).
+    for dev in $(hdiutil info | awk '/^\/dev\/disk/ {d=$1} /\/Volumes\/Rustle( [0-9]+)?$/ {print d}' | sort -u); do
+        hdiutil detach -quiet "$dev" || hdiutil detach -quiet -force "$dev" || true
+    done
+    hdiutil create -quiet -size 40m -fs HFS+ -volname "$VOL" -ov "$RW"
+    MOUNT="$(hdiutil attach -nobrowse -noverify -noautoopen -readwrite "$RW" | awk -F'\t' '/\/Volumes\// {print $NF}')"
+    cp -R "$APP" "$MOUNT/"
+    ln -s /Applications "$MOUNT/Applications"
+    mkdir "$MOUNT/.background"
+    cp Resources/DMGBackground.tiff "$MOUNT/.background/background.tiff"
+    SetFile -a V "$MOUNT/.background"
+    # Finder remembers the layout in the volume's .DS_Store. 28 pt extra is the title bar.
+    osascript <<OSA
+tell application "Finder"
+    tell disk "$VOL"
+        open
+        set current view of container window to icon view
+        set toolbar visible of container window to false
+        set statusbar visible of container window to false
+        set sidebar width of container window to 0
+        set the bounds of container window to {200, 120, 860, 568}
+        set opts to the icon view options of container window
+        set arrangement of opts to not arranged
+        set icon size of opts to 128
+        set text size of opts to 13
+        set background picture of opts to file ".background:background.tiff"
+        set position of item "Rustle.app" of container window to {170, 170}
+        set position of item "Applications" of container window to {490, 170}
+        update without registering applications
+        delay 2
+        close
+    end tell
+end tell
+OSA
+    # The volume icon goes in last: Finder drops it while it lays out the window.
+    cp Resources/AppIcon.icns "$MOUNT/.VolumeIcon.icns"
+    SetFile -a V "$MOUNT/.VolumeIcon.icns"
+    SetFile -a C "$MOUNT"
+    sync
+    sleep 2
+    chmod -Rf go-w "$MOUNT" || true
+    hdiutil detach -quiet "$MOUNT" || { sleep 3; hdiutil detach -quiet -force "$MOUNT"; }
+    rm -f "$OUT"
+    hdiutil convert -quiet "$RW" -format UDZO -imagekey zlib-level=9 -o "$OUT"
+    rm -rf "$(dirname "$RW")"
+    echo "Built $OUT"
 fi
 
 if [[ $INSTALL == 1 ]]; then

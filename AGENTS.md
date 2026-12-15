@@ -6,8 +6,9 @@ Autumn leaves on the Mac desktop: a native macOS menu-bar app (Swift, AppKit, Sp
 
 - `Package.swift`: one executable target `Rustle` at `Sources/Rustle`. No test target.
 - `Sources/Rustle/`: `main.swift`, `AppDelegate.swift` (menu), `LeafScene.swift` (simulation), `LeafArt.swift` and `ToolArt.swift` (all art drawn in code), `Tools.swift` (rake, blower), `CrunchAudio.swift` (live synthesized sound), `WindowTracker.swift` (window ledges), `Overlay.swift`, `PowerMonitor.swift`, `Preferences.swift`.
-- `Resources/`: `Info.plist`, `AppIcon.icns`.
+- `Resources/`: `Info.plist`, `AppIcon.icns`, `DMGBackground.tiff` (install-window art, committed).
 - `scripts/make-icon.swift`: draws the icon.
+- `scripts/make-dmg-background.sh` and `.swift`: redraw `Resources/DMGBackground.tiff` from the app's real `LeafArt`. `build.sh --dmg` only uses the committed file.
 - `build.sh`: builds `build/Rustle.app`, optionally a dmg, a universal binary or an install.
 - `site/`: the website (`index.html`, `assets/`). `.github/workflows/pages.yml` deploys it to GitHub Pages.
 
@@ -20,7 +21,7 @@ Confirmed (run in this repo):
 
 Not run (expensive or they change the machine):
 
-- `./build.sh --dmg`: also writes `build/Rustle.dmg`. Not run.
+- `./build.sh --dmg`: also writes `build/Rustle.dmg` (Finder lays out the install window via osascript, so it opens a Finder window briefly). Not run.
 - `./build.sh --universal`: arm64 and x86_64. Not run.
 - `./build.sh --install`: quits a running Rustle, replaces `/Applications/Rustle.app` and opens it. Not run. Never run it unasked.
 - `swift scripts/make-icon.swift`: regenerates `Resources/AppIcon.icns`. Not run.

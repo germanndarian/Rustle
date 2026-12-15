@@ -91,7 +91,7 @@ Requires macOS 14 or later and Xcode 15 or later (or the Swift toolchain).
 
 ```bash
 ./build.sh            # build/Rustle.app for this Mac
-./build.sh --dmg      # also build/Rustle.dmg
+./build.sh --dmg      # also build/Rustle.dmg, with a leaf-themed install window
 ./build.sh --universal --dmg   # Apple silicon + Intel
 ./build.sh --install  # copy it to /Applications and open it
 ```
