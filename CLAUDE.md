@@ -3,7 +3,7 @@
 # Claude Code notes
 
 - The project's notes, roadmap and guides live outside this repo; your global instructions say where to find them. Leave the sections marked `<!-- auto -->` alone; the sync agent rewrites them.
-- New docs (plans, specs, guides) go in the vault, next to the note, not into this repo. The repo keeps only `README.md`, `CLAUDE.md`, `AGENTS.md` and `.claude/skills/`.
+- New docs (plans, specs, guides) go in the vault, next to the note, not into this repo. The repo keeps only `README.md`, `CLAUDE.md`, `AGENTS.md`, `.claude/skills/` and `screenshots/` (README art and MacBase media).
 
 ## Git
 
