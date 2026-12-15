@@ -1,6 +1,6 @@
 # Rustle
 
-Autumn leaves on the Mac desktop: a native macOS menu-bar app (Swift, AppKit, SpriteKit, AVFoundation), macOS 14+, plus a website in `site/` that runs the same leaves in the browser. README.md has the features, the menu and every debug switch.
+Autumn leaves on the Mac desktop: a native macOS menu-bar app (Swift, AppKit, SpriteKit, AVFoundation), macOS 14+, plus a website, dariangermann.com/rustle/, that runs the same leaves in the browser. The website lives in the dariangermann.com repo (`public/rustle/`, leaves in `src/rustle/leaves.js`), not in this repo. README.md has the features, the menu and every debug switch.
 
 ## Layout
 
@@ -10,7 +10,6 @@ Autumn leaves on the Mac desktop: a native macOS menu-bar app (Swift, AppKit, Sp
 - `scripts/make-icon.swift`: draws the icon.
 - `scripts/make-dmg-background.sh` and `.swift`: redraw `Resources/DMGBackground.tiff` from the app's real `LeafArt`. `build.sh --dmg` only uses the committed file.
 - `build.sh`: builds `build/Rustle.app`, optionally a dmg, a universal binary or an install.
-- `site/`: the website (`index.html`, `assets/`). `.github/workflows/pages.yml` deploys it to GitHub Pages.
 
 ## Commands
 
@@ -36,6 +35,6 @@ Launch `build/Rustle.app/Contents/MacOS/Rustle` directly to use the debug enviro
 
 - Keep it small and native: no third-party packages, no new permissions (window frames need no Screen Recording permission, so don't read window titles).
 - All art is drawn in code, and the crunch is synthesized live, never replayed clips. Keep both.
-- When the menu or a behavior changes, update README.md and the page in `site/` to match.
+- When the menu or a behavior changes, update README.md here and the Rustle page in the dariangermann.com repo, following that repo's own CLAUDE.md (every change there gets its security review before deploy).
 - `build/` and `.build/` are git-ignored.
 - No Claude attribution anywhere in the repo.
